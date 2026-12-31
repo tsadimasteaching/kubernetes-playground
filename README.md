@@ -143,10 +143,12 @@ Your packages are listed under the *Packages* tab of your GitHub profile.
 
 | Deployment | Image | Built from |
 | --- | --- | --- |
-| `spring-deployment` | `ghcr.io/tsadimas/cp-spring:keycloak` | [backend/Dockerfile.multistage](backend/Dockerfile.multistage) |
-| `vue-deployment` | `ghcr.io/tsadimas/cp-vue:keycloak` | [frontend/Dockerfile.multistage](frontend/Dockerfile.multistage) |
+| `spring-deployment` | `ghcr.io/tsadimasteaching/cp-spring:keycloak` | [backend/Dockerfile.multistage](backend/Dockerfile.multistage) |
+| `vue-deployment` | `ghcr.io/tsadimasteaching/cp-vue:keycloak` | [frontend/Dockerfile.multistage](frontend/Dockerfile.multistage) |
 
-> New GitHub packages are **private** by default. Either make them public (package → *Package settings* → *Change visibility*) or create the `registry-credentials` secret below.
+Both are public, and work on `amd64` and `arm64`. The workflow [publish-images.yml](.github/workflows/publish-images.yml) builds them again when `backend/` or `frontend/` changes.
+
+> Your own packages are **private** by default. Either make them public (package → *Package settings* → *Change visibility*) or create the `registry-credentials` secret below.
 
 ### Build and push an image yourself
 

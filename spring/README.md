@@ -4,7 +4,7 @@ The Spring Boot REST API of the Tickets app (source in [backend/](../backend/REA
 
 The backend has **no Ingress**: it is not reachable from outside the cluster. The [Vue frontend](../vue/README.md)'s nginx forwards every `/api/*` request to the Service `spring`, so the browser only ever talks to the frontend. For Swagger UI or direct API tests, use `kubectl port-forward` (see [Testing](#testing)).
 
-- `spring-deployment.yaml` – the Deployment: image `ghcr.io/tsadimas/cp-spring:keycloak` (built from [backend/Dockerfile.multistage](../backend/Dockerfile.multistage)), database connection through environment variables (see below), liveness/readiness probes on Spring Boot Actuator, resource limits, `imagePullSecrets: registry-credentials`
+- `spring-deployment.yaml` – the Deployment: image `ghcr.io/tsadimasteaching/cp-spring:keycloak` (built from [backend/Dockerfile.multistage](../backend/Dockerfile.multistage)), database connection through environment variables (see below), liveness/readiness probes on Spring Boot Actuator, resource limits, `imagePullSecrets: registry-credentials`
 - `spring-deployment-letsencrypt.yaml` – same Deployment with `KEYCLOAK_ISSUER_URI=https://keycloak.tsadimas.dns-cloud.net/realms/tickets`; apply instead of `spring-deployment.yaml` when using `keycloak-ingress-letsencrypt.yaml`
 - `spring-svc.yaml` – ClusterIP Service `spring`, port 8080 (port name `spring`)
 

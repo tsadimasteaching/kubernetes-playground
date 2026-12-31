@@ -101,7 +101,7 @@ Starting point: the app deployed as in the [main README](README.md#3-deploy-the-
 
 ### 2.1 Build images with the new code
 
-The images `ghcr.io/tsadimas/cp-spring:keycloak` and `cp-vue:keycloak` must contain the Keycloak version of [backend/](backend/) and [frontend/](frontend/). If they were built before this change, rebuild and push them, or build them into minikube ([main README → Container registry](README.md#2-container-registry-github-packages)):
+The images `ghcr.io/tsadimasteaching/cp-spring:keycloak` and `cp-vue:keycloak` must contain the Keycloak version of [backend/](backend/) and [frontend/](frontend/). If they were built before this change, rebuild and push them, or build them into minikube ([main README → Container registry](README.md#2-container-registry-github-packages)):
 
 ```bash
 docker build -t ghcr.io/<GITHUB-USERNAME>/cp-spring:keycloak -f backend/Dockerfile.multistage  backend

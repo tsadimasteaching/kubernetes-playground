@@ -21,7 +21,7 @@ spec:
       containers:
       - name:  spring
         # Built from backend/Dockerfile.multistage
-        image:  ghcr.io/tsadimas/cp-spring:keycloak
+        image:  ghcr.io/tsadimasteaching/cp-spring:keycloak
         livenessProbe:
           httpGet:
             path: "/actuator/health/liveness"
